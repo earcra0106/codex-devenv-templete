@@ -1,0 +1,22 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ubuntu:24.04
+        USERNAME: dev
+        USER_UID: "1000"
+        USER_GID: "1000"
+    env_file:
+      - .env.devcontainer
+    environment:
+      SSH_AUTH_SOCK: /home/dev/.ssh/ssh_auth.sock
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ..:/workspaces/project:cached
+      - ${HOME}/.codex:/host_config/.codex:ro,cached
+      - ${HOME}/.ssh:/host_config/.ssh:ro,cached
+      - ${HOME}/.gitconfig:/host_config/.gitconfig:ro,cached
+      - ${SSH_AUTH_SOCK}:/host_config/ssh_auth.sock:ro,cached
+    command: sleep infinity

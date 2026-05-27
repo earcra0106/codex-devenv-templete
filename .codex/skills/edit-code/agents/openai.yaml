@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Code"
+  short_description: "ブランチ作成、task記録、git add、コミットなしで小さなコード修正"
+  default_prompt: "Use $edit-code for a small focused code edit."

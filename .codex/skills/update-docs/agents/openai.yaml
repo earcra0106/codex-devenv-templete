@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Docs"
+  short_description: "ブランチ作成、task記録、docs更新、検証、git add、コミット"
+  default_prompt: "Use $update-docs to run a normal documentation update workflow."

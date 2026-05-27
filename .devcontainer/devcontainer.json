@@ -1,0 +1,14 @@
+{
+    "name": "${localWorkspaceFolderBasename}",
+    "dockerComposeFile": "compose.yaml",
+    "service": "dev",
+    "workspaceFolder": "/workspaces/project",
+    "initializeCommand": ".devcontainer/initialize.sh",
+    "postCreateCommand": ".devcontainer/setup-host-config.sh",
+    "remoteUser": "dev",
+    "features": {
+        "ghcr.io/devcontainers/features/github-cli:1": {
+            "version": "latest"
+        }
+    }
+}

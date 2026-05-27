@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Progress"
+  short_description: "temp/task.mdを読み、前回状況と現在依頼を合わせて作業再開"
+  default_prompt: "Use $resume-progress with another skill to read temp/task.md and continue the previous work."
