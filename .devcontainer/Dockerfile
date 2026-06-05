@@ -1,59 +1,52 @@
-ARG BASE_IMAGE=ubuntu:24.04
-FROM ${BASE_IMAGE}
+ARG NODE_IMAGE=node:24.16.0-slim
+ARG BASE_IMAGE=python:3.12.13-slim-bookworm
 
-ARG USERNAME=dev
-ARG USER_UID=1000
-ARG USER_GID=1000
+FROM ${NODE_IMAGE} AS node_bin
+
+FROM ${BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    bash-completion \
-    ca-certificates \
-    curl \
-    git \
-    gnupg \
-    iproute2 \
-    jq \
-    less \
-    locales \
-    openssh-client \
-    rsync \
-    sudo \
-    tree \
-    unzip \
-    vim \
-    zip \
-    && locale-gen en_US.UTF-8 \
-    && rm -rf /var/lib/apt/lists/*
+SHELL [ "/bin/bash", "-c" ]
 
-ENV LANG=en_US.UTF-8
-ENV LC_ALL=en_US.UTF-8
+COPY --from=node_bin /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+COPY --from=node_bin /usr/local/bin/node /usr/local/bin/node
 
-RUN existing_user="$(getent passwd "${USER_UID}" | cut -d: -f1 || true)" \
-    && if [ -n "$existing_user" ] && [ "$existing_user" != "$USERNAME" ]; then \
-      userdel -r "$existing_user" 2>/dev/null || userdel "$existing_user"; \
-    fi \
-    && if getent group "${USER_GID}" >/dev/null; then \
-      group_name="$(getent group "${USER_GID}" | cut -d: -f1)"; \
-    else \
-      groupadd --gid "${USER_GID}" "${USERNAME}"; \
-      group_name="${USERNAME}"; \
-    fi \
-    && if ! id -u "${USERNAME}" >/dev/null 2>&1; then \
-      useradd --uid "${USER_UID}" --gid "${USER_GID}" -m -s /bin/bash "${USERNAME}"; \
-    fi \
-    && usermod -aG sudo "${USERNAME}" \
-    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/${USERNAME}" \
-    && chmod 0440 "/etc/sudoers.d/${USERNAME}" \
-    && mkdir -p /workspaces \
-    && chown -R "${USERNAME}:${group_name}" /workspaces
+RUN ln -s /usr/local/bin/node /usr/local/bin/nodejs && \
+    ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
+    ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
-RUN echo 'alias ll="ls -al"' >> "/home/${USERNAME}/.bashrc" \
-    && echo "PS1='\\[\\e[1;35m\\]\\u@\\h\\[\\e[0m\\]:\\[\\e[1;34m\\]\\w\\[\\e[0m\\]\\$ '" >> "/home/${USERNAME}/.bashrc"
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        sudo \
+        bubblewrap \
+        ca-certificates \
+        openssh-client \
+        openssl \
+        curl \
+        git \
+        jq \
+        ripgrep \
+        sed \
+        gawk \
+        vim && \
+    groupadd --gid 1000 dev && \
+    useradd --uid 1000 --gid dev --shell /bin/bash --create-home dev && \
+    npm install -g \
+        @openai/codex && \
+    mkdir -p /workspace && chown -R dev:dev /workspace && \
+    mkdir -p /home/dev/.codex && chown -R dev:dev /home/dev/.codex && \
+    mkdir -p /home/dev/.ssh && chown -R dev:dev /home/dev/.ssh && \
+    mkdir -p /home/dev/.config/gh && chown -R dev:dev /home/dev/.config && \
+    echo "dev ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
-ENV PATH="/home/${USERNAME}/.local/bin:/home/${USERNAME}/.codex/bin:${PATH}"
+RUN test "$(python --version)" = "Python 3.12.13" && \
+    test "$(python3 --version)" = "Python 3.12.13"
 
-RUN su "${USERNAME}" -c 'curl -fsSL https://chatgpt.com/codex/install.sh | sh'
+ENV TZ=Asia/Tokyo
 
-WORKDIR /workspaces
+WORKDIR /workspace
+
+USER dev

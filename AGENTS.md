@@ -1,30 +1,6 @@
-# Codex Notes
-
-このリポジトリでは、作業内容に応じて `.codex/skills/` の skill を参照して作業してください。
+# AGENTS.md
 
 ## 作業ルール
 
-1. 作業内容に応じて、該当する skill を参照すること。
-    - 要件定義: `$start-work`
-    - docs更新: `$update-docs`
-    - コード実装: `$implement-code`
-    - 現在の変更確認、task作成、コミット: `$commit-changes`
-    - docs更新の単純なファイル変更: `$edit-docs`
-    - コード実装の単純なファイル変更: `$edit-code`
-    - 作業完了後にmainブランチを最新化する: `$finish-work`
-2. 各 skill でしか使わないルールは `AGENTS.md` に追記せず、該当する `.codex/skills/<skill-name>/SKILL.md` に記載すること。
-3. `git push` などのリモート操作は、ユーザーが明示的に許可または依頼した場合のみ行うこと。
-4. 作業中にバグが発生した場合は、タイトル、発生日時( `yyyy/MM/dd hh:mm` )、分類、原因、解決方法、解決できない場合は代替案などを記載したレポートを作成すること。発生日時は `date +"%Y/%m/%d %H:%M"` コマンドで取得すること。
-    - 作成したレポートを `docs/issues/` フォルダの下に、 `yyyyMMdd_hhmm_タイトル.md` として配置すること。
-    - バグの分類は以下から選択し、適切な表現がなければ、この文書に追加すること。
-        - `env` : 環境構築や実行環境に関する問題
-        - `build` : ビルドプロセスや依存関係に関する問題
-        - `code` : コードのバグやロジックエラー
-        - `performance` : パフォーマンスの問題
-        - `compatibility` : ブラウザやプラットフォーム間の互換性の問題
-        - `other` : 上記以外の問題
-
-## 既知の環境制約
-
-- `.git/HEAD.lock` や `.git/index.lock` の作成が読み取り専用ファイルシステムとして拒否されることがある。ブランチ作成、チェックアウト、コミットなど `.git/` のメタデータ更新を伴う操作が失敗した場合は、同じ通常権限のコマンドを繰り返さず、権限昇格またはユーザー側での実行に切り替えること。
-- Python 実行環境がない可能性を前提に作業する。skill を追加・更新する場合は、Python ベースの補助スクリプトに依存せず、既存 skill の構成を参考に `SKILL.md` と `agents/openai.yaml` を直接編集すること。
+実行前に、 `echo $REMOTE_CONTAINERS` を実行してください。
+`true` の場合、この環境はdevcontainerです。 `docs/devcontainer-overview.md` を参照してください。

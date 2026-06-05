@@ -1,22 +1,47 @@
 services:
   dev:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
       args:
-        BASE_IMAGE: ubuntu:24.04
-        USERNAME: dev
-        USER_UID: "1000"
-        USER_GID: "1000"
-    env_file:
-      - .env.devcontainer
-    environment:
-      SSH_AUTH_SOCK: /home/dev/.ssh/ssh_auth.sock
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+        - BASE_IMAGE=python:3.12.13-slim-bookworm
+        - NODE_IMAGE=node:24.16.0-slim
+    tty: true
+    stdin_open: true
+    working_dir: /workspace
     volumes:
-      - ..:/workspaces/project:cached
-      - ${HOME}/.codex:/host_config/.codex:ro,cached
-      - ${HOME}/.ssh:/host_config/.ssh:ro,cached
-      - ${HOME}/.gitconfig:/host_config/.gitconfig:ro,cached
-      - ${SSH_AUTH_SOCK}:/host_config/ssh_auth.sock:ro,cached
+      - type: bind
+        source: ..
+        target: /workspace
+      - type: bind
+        source: ${HOME}/.codex
+        target: /home/dev/.codex
+        consistency: cached
+      - type: bind
+        source: ${HOME}/.ssh/config
+        target: /home/dev/.ssh/config
+        read_only: true
+        consistency: cached
+      - type: bind
+        source: ${HOME}/.ssh/known_hosts
+        target: /home/dev/.ssh/known_hosts
+        read_only: true
+        consistency: cached
+      - type: bind
+        source: ${SSH_AUTH_SOCK:-/tmp/dummy_ssh_auth.sock}
+        target: /host_config/ssh_auth.sock
+        read_only: true
+        consistency: cached
+      - type: bind
+        source: ${HOME}/.gitconfig
+        target: /home/dev/.gitconfig
+        consistency: cached
+      - type: bind
+        source: ${HOME}/.config/gh
+        target: /home/dev/.config/gh
+        consistency: cached
     command: sleep infinity
+    init: true
+
+include:
+  - path: ../compose.dev.yaml

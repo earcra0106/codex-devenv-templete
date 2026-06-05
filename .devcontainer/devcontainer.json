@@ -1,14 +1,23 @@
 {
-    "name": "${localWorkspaceFolderBasename}",
-    "dockerComposeFile": "compose.yaml",
-    "service": "dev",
-    "workspaceFolder": "/workspaces/project",
-    "initializeCommand": ".devcontainer/initialize.sh",
-    "postCreateCommand": ".devcontainer/setup-host-config.sh",
-    "remoteUser": "dev",
-    "features": {
-        "ghcr.io/devcontainers/features/github-cli:1": {
-            "version": "latest"
-        }
+  "name": "${localWorkspaceFolderBasename}-devcontainer",
+  "dockerComposeFile": "./compose.yaml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "remoteEnv": {
+    "TERM": "xterm-256color",
+    "REMOTE_CONTAINERS": "true",
+    "SSH_AUTH_SOCK": "/home/dev/.ssh/ssh_auth.sock"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1.1.0": {
+      "version": "2.93.0"
+    },
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.0": {
+      "version": "29.5.2-debian12u2",
+      "enableNonRootDocker": "true"
     }
+  },
+  "initializeCommand": ".devcontainer/setup-hosts.sh",
+  "postCreateCommand": ".devcontainer/post-create.sh"
 }
