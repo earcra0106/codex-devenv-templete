@@ -1,9 +1,9 @@
 ---
-name: implement-code
+name: implement
 description: ブランチ作成から検証とコミットまで含めて通常のコード実装を行うときに使う。
 ---
 
-# Implement Code
+# Implement
 
 以下の手順で、コード実装作業を行う。
 
