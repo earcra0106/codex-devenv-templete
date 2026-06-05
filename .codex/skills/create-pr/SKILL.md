@@ -17,7 +17,6 @@ description: gh コマンドで GitHub プルリクエストを作成すると�
 - `gh` コマンドが使用可能であること。
 - PR 作成前に作業ツリーの状態を確認する。
 - 作業ツリーに未コミットの変更がある場合は、PR 作成前にユーザーへ確認する。
-- head ブランチがリモートに push されていない可能性がある場合は、必要に応じて `$push-branch` で push するかユーザーへ確認する。
 
 ## ブランチ決定
 
@@ -49,6 +48,8 @@ git status --short --branch
 ## 実行コマンド
 
 ```bash
+git push -u origin HEAD
+
 gh pr create \
   --title "PRのタイトル" \
   --body "PRの説明文" \

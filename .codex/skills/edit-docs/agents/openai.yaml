@@ -1,4 +1,0 @@
-interface:
-  display_name: "Edit Docs"
-  short_description: "ブランチ作成、task記録、git add、コミットなしで小さなdocs修正"
-  default_prompt: "Use $edit-docs for a small documentation-only edit."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Save Progress"
-  short_description: "ブランチ、差分、残作業を確認し、temp/task.mdに再開用メモ保存"
-  default_prompt: "Use $save-progress to record the current work state in temp/task.md."

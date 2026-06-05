@@ -1,4 +1,0 @@
-interface:
-  display_name: "Push Branch"
-  short_description: "現在ブランチと作業ツリーを確認し、originへpush"
-  default_prompt: "Use $push-branch to push the current branch to origin."
