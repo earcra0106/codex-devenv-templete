@@ -45,6 +45,7 @@ services:
         source: ./worker
         target: /workspace/worker
       - type: volume
+        source: worker_venv
         target: /workspace/worker/.venv
       - type: volume
         source: uv_cache
@@ -56,3 +57,4 @@ services:
 volumes:
   pnpm_store:
   uv_cache:
+  worker_venv:
